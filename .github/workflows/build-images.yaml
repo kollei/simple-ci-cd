@@ -30,22 +30,22 @@ jobs:
           push: true
           tags: ghcr.io/${{ github.repository }}/frontend:latest
     
-    docker_go:
-      runs-on: ubuntu-latest
+  docker_go:
+    runs-on: ubuntu-latest
 
-      steps:
-        - uses: actions/checkout@v4
+    steps:
+      - uses: actions/checkout@v4
 
-        - name: Login to Github Container Registry
-          uses: docker/login-action@v3
-          with:
-            registry: ghcr.io
-            username: ${{ github.actor }}
-            password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Login to Github Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-        - name: Build and push backend image
-          uses: docker/build-push-action@v6
-          with:
-            context: ./backend
-            push: true
-            tags: ghcr.io/${{ github.repository }}/backend:latest
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: ghcr.io/${{ github.repository }}/backend:latest
