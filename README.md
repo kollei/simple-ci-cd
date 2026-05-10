@@ -1,0 +1,2 @@
+# simple-ci-cd
+training
