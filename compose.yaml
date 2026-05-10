@@ -5,6 +5,6 @@ services:
       - "3000:80"
     
   backend:
-    image: ghcr.io/kolley/simple-ci-cd/backend:latest
+    image: ghcr.io/kollei/simple-ci-cd/backend:latest
     ports:
      - "8080:8080"
